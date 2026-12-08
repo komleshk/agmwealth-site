@@ -130,12 +130,16 @@ if (CFG.accessKey) data.access_key = CFG.accessKey;
   '<div class="cv-card" aria-live="polite" id="sipout"></div></div>' +
   '<div role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="cv-card" id="scr" style="max-width:620px"></div></div></div></section>' +
 
-  '<section class="cv-sec cv-dark" id="onboarding"><div class="container"><h2>Digital onboarding in three steps</h2><p class="cv-sub" style="color:#C6D1C9">No branch visit and no paperwork.</p><ol class="cv-steps">' +
-  '<li><h3>Quick discovery &amp; paperless KYC</h3><p>Complete 100% digital KYC with your PAN and Aadhaar, from wherever you are.</p></li>' +
-  '<li><h3>Discuss options &amp; choose</h3><p>We explain the risks, costs and features of mutual funds, PMS, AIF and fixed income, so you can choose what fits your own plan.</p></li>' +
-  '<li><h3>Track &amp; review</h3><p>24/7 portfolio access through our investor app, with periodic review conversations.</p></li></ol>' +
+    '<section class="cv-sec cv-dark" id="onboarding"><div class="container"><h2>Digital onboarding, step by step</h2><p class="cv-sub" style="color:#C6D1C9">Open your account from your phone, from anywhere in India or abroad. No branch visit and no paperwork.</p><ol class="cv-steps">' +
+  '<li><h3>Download the app</h3><p>Get the AGM Wealth app on Google Play or the App Store, or scan the QR code below.</p></li>' +
+  '<li><h3>Register</h3><p>Create your login in the app. You can sign in with a password or with an OTP.</p></li>' +
+  '<li><h3>Complete KYC online</h3><p>Verify with your PAN and Aadhaar. FATCA and bank details are completed in the same journey, wherever the provider supports it.</p></li>' +
+  '<li><h3>Choose and invest</h3><p>You choose the schemes or products and start a SIP or a lump sum from the app. Your money goes directly to the fund house, never to us or to a personal account.</p></li>' +
+  '<li><h3>Track and stay connected</h3><p>View your portfolio in the app, and reach us on WhatsApp for statements, nominations and servicing.</p></li>' +
+  '<li class="cv-need"><h3>What you will need</h3><p>PAN, an Aadhaar-linked mobile number, a bank account in your name and your nominee&rsquo;s details. NRIs: passport and overseas address proof. We help with remote KYC and FATCA.</p></li></ol>' +
   '<div class="cv-app"><img src="assets/app-qr.png" alt="QR code to download the AGM Wealth mobile app" width="170" height="170" loading="lazy"><div><h3>Get the AGM Wealth app</h3><p>Track your portfolio 24/7. Scan the QR code with your phone camera to download the app.</p>' + '<p class="cv-mob">' + STORES() + '</p>' + '</div></div>' +
-  '<p style="margin-top:28px"><button type="button" class="btn btn-gold" data-open="onboard">Start Paperless Onboarding</button></p></div></section>' +
+  '<p style="margin-top:28px"><button type="button" class="btn btn-gold" data-open="onboard">Start Paperless Onboarding</button> <a class="btn btn-ghost" target="_blank" rel="noopener" href="' + wa('Hi Kamlesh, I would like to open an investment account and complete my paperless KYC with AGM Wealth.') + '">Request assisted onboarding on WhatsApp</a></p>' +
+  '<p class="cv-note" style="color:#AFC0B8;margin-top:16px">Features and account access depend on provider eligibility. Never share your password or OTP with anyone, including us.</p></div></section>' +
 
   '<section class="cv-sec cv-alt" id="portfolio-review"><div class="container cv-grid"><div><h2>Get a Confidential Review of Your Portfolio</h2>' +
   '<p class="cv-sub">Share your Consolidated Account Statement (CAS). We review fund overlap, expense ratios and how your holdings are spread across categories, at zero cost and with no obligation.</p>' +
@@ -275,7 +279,7 @@ if (CFG.accessKey) data.access_key = CFG.accessKey;
     document.body.appendChild(d2);
     d2.addEventListener('cancel', function (e) { e.preventDefault(); });
     $('#agm-ok').addEventListener('click', function () { try { localStorage.setItem('agm-disc', '1'); } catch (e) {} d2.close(); });
-    d2.showModal();
+    var d = d2; (window.matchMedia&&matchMedia("(max-width:768px)").matches?d.show():d.showModal());
   }
   var foot = $('footer.site-footer');
   if (foot) {
