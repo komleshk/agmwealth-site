@@ -291,7 +291,7 @@ button.btn{font:inherit;cursor:pointer}
 img{height:auto}
 
 /* ---- performance ---- */
-.tradingview-widget-container{min-height:78px}
+.tradingview-widget-container{min-height:64px}
 
 /* ---- feedback: larger logo, centred on phones, popup as a bottom sheet on phones, fuller onboarding ---- */
 .brand img{height:48px}
@@ -312,3 +312,15 @@ img{height:auto}
 /* philosophy */
 .cv-three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.cv-three .cv-goal:hover{box-shadow:none}
 @media(max-width:768px){.cv-three{grid-template-columns:1fr}}
+
+/* ---- hero spacing, acronym key, '...more', lighter popup on phones ---- */
+.hero-ledger{padding-top:36px}
+.cv-legend{font-size:.78rem;line-height:1.55;color:var(--text-muted);max-width:64ch;margin:0 0 20px}.cv-legend strong{color:var(--ink-700)}
+.cv-more{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink-700);text-decoration:underline;cursor:pointer}
+.cv-disc-more{display:none}
+@media(max-width:768px){
+  .hero-ledger{padding-top:18px}
+  #agm-disc{max-height:38vh}#agm-disc.all{max-height:62vh}
+  .cv-disc-more{display:inline-block;margin-left:6px}
+  #agm-disc:not(.all) .cv-d-extra{display:none}
+}
